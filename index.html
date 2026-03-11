@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UDGARAGE LOAN SIM</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @keyframes shine {
+      0% { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+    .animate-shine {
+      background-size: 200% auto;
+      animation: shine 4s linear infinite;
+    }
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.5s ease-out;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-slate-800 font-sans selection:bg-blue-200 min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-white/80 backdrop-blur-xl border-b border-gray-200 sticky top-0 z-10 shadow-sm">
+    <div class="max-w-md mx-auto px-4 py-4 flex items-center justify-center relative">
+      <h1 class="text-xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-300 to-blue-600 animate-shine">
+        UDGARAGE LOAN SIM
+      </h1>
+    </div>
+  </header>
+
+  <main class="max-w-md mx-auto px-4 pt-6 pb-12">
+    <!-- Tab Navigation -->
+    <div class="flex p-1 bg-gray-200 rounded-2xl mb-8 border border-gray-300/50">
+      <button onclick="switchTab('borrow')" id="tab-btn-borrow" class="tab-btn flex-1 flex flex-col items-center justify-center py-3 text-xs font-bold rounded-xl transition-all duration-300 bg-white text-blue-600 shadow-sm border border-gray-200/50">
+        <i data-lucide="calculator" class="w-5 h-5 mb-1"></i>
+        借入額から
+      </button>
+      <button onclick="switchTab('monthly')" id="tab-btn-monthly" class="tab-btn flex-1 flex flex-col items-center justify-center py-3 text-xs font-bold rounded-xl transition-all duration-300 text-slate-500 hover:text-slate-700">
+        <i data-lucide="car-front" class="w-5 h-5 mb-1"></i>
+        月々から
+      </button>
+      <button onclick="switchTab('refinance')" id="tab-btn-refinance" class="tab-btn flex-1 flex flex-col items-center justify-center py-3 text-xs font-bold rounded-xl transition-all duration-300 text-slate-500 hover:text-slate-700">
+        <i data-lucide="refresh-ccw" class="w-5 h-5 mb-1"></i>
+        買い替え
+      </button>
+    </div>
+
+    <!-- Tab Contents Container -->
+    <div class="min-h-[50vh]">
+      
+      <!-- タブ1: 借入額から計算 -->
+      <div id="tab-borrow" class="tab-content active">
+        <div class="bg-white p-5 rounded-3xl border border-gray-200 shadow-sm mb-6">
+          <div class="mb-4">
+            <label class="block text-sm font-medium text-slate-600 mb-1 ml-1">借入希望額</label>
+            <div class="relative group">
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400"><i data-lucide="banknote" class="w-[18px] h-[18px]"></i></div>
+              <input type="text" id="t1-target" inputmode="numeric" value="2,000,000" class="num-input block w-full pl-10 pr-12 py-3 bg-white border border-gray-300 rounded-xl text-slate-800 text-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none" />
+              <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none"><span class="text-slate-500">円</span></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-slate-600 mb-1 ml-1">頭金</label>
+              <div class="relative group">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400"><i data-lucide="banknote" class="w-[18px] h-[18px]"></i></div>
+                <input type="text" id="t1-down" inputmode="numeric" value="" placeholder="0" class="num-input block w-full pl-10 pr-12 py-3 bg-white border border-gray-300 rounded-xl text-slate-800 text-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none" />
+                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none"><span class="text-slate-500">円</span></div>
+              </div>
+            </div>
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-slate-600 mb-1 ml-1">ボーナス加算額 (1回分)</label>
+              <div class="relative group">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400"><i data-lucide="banknote" class="w-[18px] h-[18px]"></i></div>
+                <input type="text" id="t1-bonus" inputmode="numeric" value="" placeholder="0" class="num-input block w-full pl-10 pr-12 py-3 bg-white border border-gray-300 rounded-xl text-slate-800 text-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none" />
+                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none"><span class="text-slate-500">円</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-slate-600 mb-1 ml-1">実質年率</label>
+              <div class="relative group">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400"><i data-lucide="percent" class="w-[18px] h-[18px]"></i></div>
+                <input type="text" id="t1-rate" inputmode="decimal" value="4.9" class="num-input float block w-full pl-10 pr-12 py-3 bg-white border border-gray-300 rounded-xl text-slate-800 text-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none" />
+                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none"><span class="text-slate-500">%</span></div>
+              </div>
+            </div>
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-slate-600 mb-1 ml-1">支払回数</label>
+              <div class="relative group">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400"><i data-lucide="calendar" class="w-[18px] h-[18px]"></i></div>
+                <select id="t1-months" class="block w-full pl-10 pr-12 py-3 bg-white border border-gray-300 rounded-xl text-slate-800 text-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none appearance-none"></select>
+                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none"><span class="text-slate-500">回</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <h2 class="text-lg font-semibold text-slate-800 flex items-center gap-2 ml-2">
+            <i data-lucide="calculator" class="text-blue-500 w-5 h-5"></i> シミュレーション結果
+          </h2>
+          <div id="t1-error" class="hidden p-4 bg-red-50 border border-red-200 rounded-2xl text-red-600 text-sm">
+            ボーナス加算額が大きすぎます。金額を調整してください。
+          </div>
+          <div id="t1-results" class="grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl border shadow-sm transition-all bg-gradient-to-br from-blue-50 to-cyan-50 border-blue-200">
+              <h3 class="text-sm font-medium mb-1 text-blue-700">月々のお支払額</h3>
+              <div class="flex items-baseline gap-1">
+                <span id="t1-res-monthly" class="text-3xl font-bold tracking-tight text-blue-900">0</span>
+                <span class="text-lg text-blue-700">円</span>
+              </div>
+              <p id="t1-res-bonus-text" class="text-xs mt-2 text-blue-600/80 hidden"></p>
+            </div>
+            <div class="p-5 rounded-2xl border shadow-sm transition-all bg-white border-gray-200">
+              <h3 class="text-sm font-medium mb-1 text-slate-500">車両購入可能額 (目安)</h3>
+              <div class="flex items-baseline gap-1">
+                <span id="t1-res-vehicle" class="text-3xl font-bold tracking-tight text-slate-800">0</span>
+                <span class="text-lg text-slate-600">円</span>
+              </div>
+              <p class="text-xs mt-2 text-slate-500">借入希望額 ＋ 頭金</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- タブ2: 月々から計算 -->
+      <div id="tab-monthly" class="tab-content">
+        <div class="bg-white p-5 rounded-3xl border border-gray-200 shadow-sm mb-6">
+          <div class="mb-4">
+            <label class="block text-sm font-medium text-slate-600 mb-1 ml-1">月々のご予算</label>
+            <div class="relative group">
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400"><i data-lucide="banknote" class="w-[18px] h-[18px]"></i></div>
+              <input type="text" id="t2-budget" inputmode="numeric" value="30,000" class="num-input block w-full pl-10 pr-12 py-3 bg-white border border-gray-300 rounded-xl text-slate-800 text-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none" />
+              <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none"><span class="text-slate-500">円</span></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-slate-600 mb-1 ml-1">頭金</label>
+              <div class="relative group">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400"><i data-lucide="banknote" class="w-[18px] h-[18px]"></i></div>
+                <input type="text" id="t2-down" inputmode="numeric" value="" placeholder="0" class="num-input block w-full pl-10 pr-12 py-3 bg-white border border-gray-300 rounded-xl text-slate-800 text-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none" />
+                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none"><span class="text-slate-500">円</span></div>
+              </div>
+            </div>
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-slate-600 mb-1 ml-1">ボーナス加算額 (1回分)</label>
+              <div class="relative group">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400"><i data-lucide="banknote" class="w-[18px] h-[18px]"></i></div>
+                <input type="text" id="t2-bonus" inputmode="numeric" value="" placeholder="0" class="num-input block w-full pl-10 pr-12 py-3 bg-white border border-gray-300 rounded-xl text-slate-800 text-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none" />
+                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none"><span class="text-slate-500">円</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-slate-600 mb-1 ml-1">実質年率</label>
+              <div class="relative group">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400"><i data-lucide="percent" class="w-[18px] h-[18px]"></i></div>
+                <input type="text" id="t2-rate" inputmode="decimal" value="4.9" class="num-input float block w-full pl-10 pr-12 py-3 bg-white border border-gray-300 rounded-xl text-slate-800 text-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none" />
+                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none"><span class="text-slate-500">%</span></div>
+              </div>
+            </div>
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-slate-600 mb-1 ml-1">支払回数</label>
+              <div class="relative group">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400"><i data-lucide="calendar" class="w-[18px] h-[18px]"></i></div>
+                <select id="t2-months" class="block w-full pl-10 pr-12 py-3 bg-white border border-gray-300 rounded-xl text-slate-800 text-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none appearance-none"></select>
+                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none"><span class="text-slate-500">回</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <h2 class="text-lg font-semibold text-slate-800 flex items-center gap-2 ml-2">
+            <i data-lucide="car-front" class="text-blue-500 w-5 h-5"></i> シミュレーション結果
+          </h2>
+          <div class="grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl border shadow-sm transition-all bg-gradient-to-br from-blue-50 to-cyan-50 border-blue-200">
+              <h3 class="text-sm font-medium mb-1 text-blue-700">車両購入可能額 (目安)</h3>
+              <div class="flex items-baseline gap-1">
+                <span id="t2-res-vehicle" class="text-3xl font-bold tracking-tight text-blue-900">0</span>
+                <span class="text-lg text-blue-700">円</span>
+              </div>
+              <p class="text-xs mt-2 text-blue-600/80">借入可能額 ＋ 頭金</p>
+            </div>
+            <div class="p-5 rounded-2xl border shadow-sm transition-all bg-white border-gray-200">
+              <h3 class="text-sm font-medium mb-1 text-slate-500">借入可能額</h3>
+              <div class="flex items-baseline gap-1">
+                <span id="t2-res-borrowable" class="text-3xl font-bold tracking-tight text-slate-800">0</span>
+                <span class="text-lg text-slate-600">円</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- タブ3: 買い替え（残債上乗せ）計算 -->
+      <div id="tab-refinance" class="tab-content">
+        <div class="bg-white p-5 rounded-3xl border border-gray-200 shadow-sm mb-6">
+          <div class="mb-6 pb-6 border-b border-gray-200 border-dashed">
+            <h3 class="text-sm font-semibold text-blue-600 mb-3 flex items-center gap-2">
+              <i data-lucide="info" class="w-4 h-4"></i> 現在の状況
+            </h3>
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-slate-600 mb-1 ml-1">現在のローン残債</label>
+              <div class="relative group">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400"><i data-lucide="banknote" class="w-[18px] h-[18px]"></i></div>
+                <input type="text" id="t3-debt" inputmode="numeric" value="500,000" class="num-input block w-full pl-10 pr-12 py-3 bg-white border border-gray-300 rounded-xl text-slate-800 text-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none" />
+                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none"><span class="text-slate-500">円</span></div>
+              </div>
+            </div>
+          </div>
+          
+          <h3 class="text-sm font-semibold text-blue-600 mb-3 flex items-center gap-2">
+            <i data-lucide="refresh-ccw" class="w-4 h-4"></i> 新しいお支払い条件
+          </h3>
+          <div class="mb-4">
+            <label class="block text-sm font-medium text-slate-600 mb-1 ml-1">新しい月々のご予算</label>
+            <div class="relative group">
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400"><i data-lucide="banknote" class="w-[18px] h-[18px]"></i></div>
+              <input type="text" id="t3-budget" inputmode="numeric" value="40,000" class="num-input block w-full pl-10 pr-12 py-3 bg-white border border-gray-300 rounded-xl text-slate-800 text-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none" />
+              <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none"><span class="text-slate-500">円</span></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-slate-600 mb-1 ml-1">頭金</label>
+              <div class="relative group">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400"><i data-lucide="banknote" class="w-[18px] h-[18px]"></i></div>
+                <input type="text" id="t3-down" inputmode="numeric" value="" placeholder="0" class="num-input block w-full pl-10 pr-12 py-3 bg-white border border-gray-300 rounded-xl text-slate-800 text-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none" />
+                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none"><span class="text-slate-500">円</span></div>
+              </div>
+            </div>
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-slate-600 mb-1 ml-1">ボーナス加算額 (1回分)</label>
+              <div class="relative group">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400"><i data-lucide="banknote" class="w-[18px] h-[18px]"></i></div>
+                <input type="text" id="t3-bonus" inputmode="numeric" value="" placeholder="0" class="num-input block w-full pl-10 pr-12 py-3 bg-white border border-gray-300 rounded-xl text-slate-800 text-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none" />
+                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none"><span class="text-slate-500">円</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-slate-600 mb-1 ml-1">実質年率</label>
+              <div class="relative group">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400"><i data-lucide="percent" class="w-[18px] h-[18px]"></i></div>
+                <input type="text" id="t3-rate" inputmode="decimal" value="4.9" class="num-input float block w-full pl-10 pr-12 py-3 bg-white border border-gray-300 rounded-xl text-slate-800 text-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none" />
+                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none"><span class="text-slate-500">%</span></div>
+              </div>
+            </div>
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-slate-600 mb-1 ml-1">支払回数</label>
+              <div class="relative group">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400"><i data-lucide="calendar" class="w-[18px] h-[18px]"></i></div>
+                <select id="t3-months" class="block w-full pl-10 pr-12 py-3 bg-white border border-gray-300 rounded-xl text-slate-800 text-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none appearance-none"></select>
+                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none"><span class="text-slate-500">回</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <h2 class="text-lg font-semibold text-slate-800 flex items-center gap-2 ml-2">
+            <i data-lucide="car-front" class="text-blue-500 w-5 h-5"></i> 買い替えシミュレーション結果
+          </h2>
+          <div id="t3-error" class="hidden p-4 bg-orange-50 border border-orange-200 rounded-2xl text-orange-600 text-sm">
+            ご予算から算出される借入可能額が現在の残債を下回っています。ご予算を上げるか、頭金を増やして再度お試しください。
+          </div>
+          <div id="t3-results" class="grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl border shadow-sm transition-all bg-gradient-to-br from-blue-50 to-cyan-50 border-blue-200">
+              <h3 class="text-sm font-medium mb-1 text-blue-700">新しい車両の購入可能額 (目安)</h3>
+              <div class="flex items-baseline gap-1">
+                <span id="t3-res-vehicle" class="text-3xl font-bold tracking-tight text-blue-900">0</span>
+                <span class="text-lg text-blue-700">円</span>
+              </div>
+              <p class="text-xs mt-2 text-blue-600/80">総借入可能額 － 現在の残債 ＋ 頭金</p>
+            </div>
+            <div class="p-5 rounded-2xl border shadow-sm transition-all bg-white border-gray-200">
+              <h3 class="text-sm font-medium mb-1 text-slate-500">新しいローンの総借入額</h3>
+              <div class="flex items-baseline gap-1">
+                <span id="t3-res-total" class="text-3xl font-bold tracking-tight text-slate-800">0</span>
+                <span class="text-lg text-slate-600">円</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- --- LINE誘導エリア --- -->
+    <div class="mt-10 mb-6">
+      <div class="bg-blue-50 border border-blue-100 rounded-2xl p-5 text-center">
+        <h3 class="text-blue-800 font-bold mb-2">ローン審査にご不安な方へ</h3>
+        <p class="text-sm text-blue-600/80 mb-5">
+          結果はあくまで目安となります。<br/>
+          審査に自信がない方も、まずは当店スタッフまでお気軽にご相談ください。最適なプランをご提案いたします！
+        </p>
+        <a href="https://lin.ee/dBT0gBQ" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-[#06C755] hover:bg-[#05b34c] text-white font-bold py-3.5 px-6 rounded-full shadow-md transition-colors w-full text-lg">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+            <path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 4.269 8.846 10.036 9.608.391.084.922.258 1.057.592.122.303.079.778.039 1.085l-.171 1.027c-.053.303-.242 1.186 1.039.647 1.281-.54 6.911-4.069 9.428-6.967 1.739-1.907 2.572-4.133 2.572-5.992z"/>
+          </svg>
+          公式LINEで無料相談する
+        </a>
+      </div>
+    </div>
+
+    <!-- Note -->
+    <div class="p-4 rounded-xl bg-gray-100 border border-gray-200 text-xs text-slate-500 leading-relaxed text-center">
+      ご注意：本シミュレーションの計算結果は目安であり、実際の契約内容やお支払い金額を保証するものではありません。端数処理等の違いにより、実際の金額と異なる場合がございます。詳細につきましては店舗スタッフまでお気軽にお問い合わせください。
+    </div>
+  </main>
+
+  <!-- JavaScript -->
+  <script>
+    // アイコンの初期化
+    lucide.createIcons();
+
+    // ユーティリティ関数
+    const parseNumber = (str) => Number(String(str).replace(/[^0-9.-]+/g, "")) || 0;
+    const formatNumber = (num) => Math.floor(num).toLocaleString('ja-JP');
+
+    // --- 計算ロジック ---
+    const calculateMonthly = (principal, rate, months, bonusAdd) => {
+      if (principal <= 0 || months <= 0) return { monthly: 0, isError: false };
+      const r = rate / 100 / 12;
+      const nb = Math.floor(months / 6);
+      const r_semi = Math.pow(1 + r, 6) - 1;
+
+      let Pb = 0;
+      if (nb > 0 && bonusAdd > 0) {
+        if (r > 0) {
+          Pb = bonusAdd * (1 - Math.pow(1 + r_semi, -nb)) / r_semi;
+        } else {
+          Pb = bonusAdd * nb;
+        }
+      }
+
+      const Pm = principal - Pb;
+      if (Pm < 0) return { monthly: 0, isError: true };
+
+      let monthly = 0;
+      if (Pm > 0) {
+        if (r > 0) {
+          monthly = Pm * r / (1 - Math.pow(1 + r, -months));
+        } else {
+          monthly = Pm / months;
+        }
+      }
+      return { monthly: Math.floor(monthly), isError: false };
+    };
+
+    const calculatePrincipal = (monthly, rate, months, bonusAdd) => {
+      if (monthly <= 0 || months <= 0) return 0;
+      const r = rate / 100 / 12;
+      const nb = Math.floor(months / 6);
+      const r_semi = Math.pow(1 + r, 6) - 1;
+
+      let Pb = 0;
+      if (nb > 0 && bonusAdd > 0) {
+        if (r > 0) {
+          Pb = bonusAdd * (1 - Math.pow(1 + r_semi, -nb)) / r_semi;
+        } else {
+          Pb = bonusAdd * nb;
+        }
+      }
+
+      let Pm = 0;
+      if (monthly > 0) {
+        if (r > 0) {
+          Pm = monthly * (1 - Math.pow(1 + r, -months)) / r;
+        } else {
+          Pm = monthly * months;
+        }
+      }
+      return Math.floor(Pm + Pb);
+    };
+
+    // --- タブ切り替え ---
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+
+      const activeClass = ['bg-white', 'text-blue-600', 'shadow-sm', 'border', 'border-gray-200/50'];
+      const inactiveClass = ['text-slate-500', 'hover:text-slate-700'];
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove(...activeClass);
+        btn.classList.add(...inactiveClass);
+        btn.classList.add('border-transparent');
+      });
+
+      const currentBtn = document.getElementById('tab-btn-' + tabId);
+      currentBtn.classList.remove(...inactiveClass, 'border-transparent');
+      currentBtn.classList.add(...activeClass);
+    }
+
+    // --- セレクトボックスの生成 (6〜120回) ---
+    function populateSelectOptions() {
+      const selects = [document.getElementById('t1-months'), document.getElementById('t2-months'), document.getElementById('t3-months')];
+      selects.forEach(select => {
+        for (let i = 1; i <= 20; i++) {
+          const val = i * 6;
+          const option = document.createElement('option');
+          option.value = val;
+          option.text = val;
+          if (val === 84) option.selected = true; // デフォルト84回
+          select.appendChild(option);
+        }
+      });
+    }
+
+    // --- DOM要素取得・値取得ユーティリティ ---
+    const getVal = (id) => parseNumber(document.getElementById(id).value);
+    const setRes = (id, val) => document.getElementById(id).innerText = formatNumber(val);
+
+    // --- アップデート処理 ---
+    function updateTab1() {
+      const targetAmount = getVal('t1-target');
+      const downPayment = getVal('t1-down');
+      const bonusAdd = getVal('t1-bonus');
+      const rate = getVal('t1-rate');
+      const months = getVal('t1-months');
+
+      const { monthly, isError } = calculateMonthly(targetAmount, rate, months, bonusAdd);
+      const vehicleBudget = targetAmount + downPayment;
+
+      const errorDiv = document.getElementById('t1-error');
+      const resultsDiv = document.getElementById('t1-results');
+      const bonusTextDiv = document.getElementById('t1-res-bonus-text');
+
+      if (isError) {
+        errorDiv.classList.remove('hidden');
+        resultsDiv.classList.add('hidden');
+      } else {
+        errorDiv.classList.add('hidden');
+        resultsDiv.classList.remove('hidden');
+        setRes('t1-res-monthly', monthly);
+        setRes('t1-res-vehicle', vehicleBudget);
+        
+        if (bonusAdd > 0) {
+          bonusTextDiv.innerText = `ボーナス月は +${formatNumber(bonusAdd)}円加算されます`;
+          bonusTextDiv.classList.remove('hidden');
+        } else {
+          bonusTextDiv.classList.add('hidden');
+        }
+      }
+    }
+
+    function updateTab2() {
+      const budget = getVal('t2-budget');
+      const downPayment = getVal('t2-down');
+      const bonusAdd = getVal('t2-bonus');
+      const rate = getVal('t2-rate');
+      const months = getVal('t2-months');
+
+      const borrowable = calculatePrincipal(budget, rate, months, bonusAdd);
+      const vehicleBudget = borrowable + downPayment;
+
+      setRes('t2-res-vehicle', vehicleBudget);
+      setRes('t2-res-borrowable', borrowable);
+    }
+
+    function updateTab3() {
+      const currentDebt = getVal('t3-debt');
+      const budget = getVal('t3-budget');
+      const downPayment = getVal('t3-down');
+      const bonusAdd = getVal('t3-bonus');
+      const rate = getVal('t3-rate');
+      const months = getVal('t3-months');
+
+      const totalBorrowable = calculatePrincipal(budget, rate, months, bonusAdd);
+      const newVehicleBudget = Math.max(0, totalBorrowable - currentDebt + downPayment);
+
+      const errorDiv = document.getElementById('t3-error');
+      const resultsDiv = document.getElementById('t3-results');
+
+      if (newVehicleBudget === 0) {
+        errorDiv.classList.remove('hidden');
+        resultsDiv.classList.add('hidden');
+      } else {
+        errorDiv.classList.add('hidden');
+        resultsDiv.classList.remove('hidden');
+        setRes('t3-res-vehicle', newVehicleBudget);
+        setRes('t3-res-total', totalBorrowable);
+      }
+    }
+
+    function updateAll() {
+      updateTab1();
+      updateTab2();
+      updateTab3();
+    }
+
+    // --- 入力フィールドのイベントハンドラ設定 ---
+    function setupInputs() {
+      document.querySelectorAll('.num-input').forEach(input => {
+        // フォーカス時：カンマを外す
+        input.addEventListener('focus', (e) => {
+          const val = parseNumber(e.target.value);
+          e.target.value = val === 0 ? "" : val;
+        });
+
+        // ぼかし時：カンマをつける（小数の場合はカンマなし）
+        input.addEventListener('blur', (e) => {
+          let val = parseNumber(e.target.value);
+          const isFloat = e.target.classList.contains('float');
+          if (isFloat) {
+             val = Math.round(val * 10) / 10;
+             e.target.value = val === 0 ? "" : String(val);
+          } else {
+             e.target.value = val === 0 ? "" : formatNumber(val);
+          }
+          updateAll();
+        });
+
+        // 入力時にも再計算
+        input.addEventListener('input', () => {
+          updateAll();
+        });
+      });
+
+      // セレクトボックスの変更検知
+      document.querySelectorAll('select').forEach(select => {
+        select.addEventListener('change', updateAll);
+      });
+    }
+
+    // --- 初期化処理 ---
+    window.onload = () => {
+      populateSelectOptions();
+      setupInputs();
+      updateAll();
+    };
+  </script>
+</body>
+</html>
